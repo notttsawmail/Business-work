@@ -2,7 +2,7 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 export type LocalUser = { id: string; email: string; username?: string; passwordHash: string; createdAt: string };
-export type RegisterEntry = { id: string; recordDate: string; description: string; quantity: string; amountPaisa: number; salePaisa: number; mobilePaisa: number; remarks: string; createdBy: string; createdAt: string; updatedAt: string; archivedAt?: string; archivedBy?: string };
+export type RegisterEntry = { id: string; recordDate: string; description: string; quantity: string; amountPaisa: number; salePaisa: number; mobilePaisa: number; cashExpensePaisa: number; mobileExpensePaisa: number; remarks: string; createdBy: string; createdAt: string; updatedAt: string; archivedAt?: string; archivedBy?: string };
 export type RegisterFile = { id: string; recordDate: string; originalName: string; storedName: string; mimeType: string; sizeBytes: number; uploadedBy: string; createdAt: string; archivedAt?: string; archivedBy?: string };
 type Store = { users: LocalUser[]; entries: RegisterEntry[]; files: RegisterFile[] };
 
@@ -18,7 +18,7 @@ let pending = Promise.resolve();
 async function loadStore(): Promise<Store> {
   try {
     const value = JSON.parse(await readFile(storePath, 'utf8')) as Partial<Store>;
-    return { users: value.users || [], entries: value.entries || [], files: value.files || [] };
+    return { users: value.users || [], entries: (value.entries || []).map(entry => ({ ...entry, cashExpensePaisa: entry.cashExpensePaisa ?? 0, mobileExpensePaisa: entry.mobileExpensePaisa ?? 0 })), files: value.files || [] };
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return emptyStore();
     throw error;
@@ -66,9 +66,9 @@ export function filesForRange(from: string, to: string) { return access((store) 
 
 export function calendarForMonth(month: string) {
   return access((store) => {
-    const days = new Map<string, { date: string; expenses: number; sales: number; mobile: number; fileCount: number }>();
-    for (const entry of store.entries) if (!entry.archivedAt && entry.recordDate.startsWith(month)) { const day = days.get(entry.recordDate) || { date: entry.recordDate, expenses: 0, sales: 0, mobile: 0, fileCount: 0 }; day.expenses += entry.amountPaisa; day.sales += entry.salePaisa; day.mobile += entry.mobilePaisa; days.set(entry.recordDate, day); }
-    for (const file of store.files) if (!file.archivedAt && file.recordDate.startsWith(month)) { const day = days.get(file.recordDate) || { date: file.recordDate, expenses: 0, sales: 0, mobile: 0, fileCount: 0 }; day.fileCount += 1; days.set(file.recordDate, day); }
+    const days = new Map<string, { date: string; expenses: number; sales: number; mobile: number; cashExpense: number; mobileExpense: number; fileCount: number }>();
+    for (const entry of store.entries) if (!entry.archivedAt && entry.recordDate.startsWith(month)) { const day = days.get(entry.recordDate) || { date: entry.recordDate, expenses: 0, sales: 0, mobile: 0, cashExpense: 0, mobileExpense: 0, fileCount: 0 }; day.expenses += entry.amountPaisa; day.sales += entry.salePaisa; day.mobile += entry.mobilePaisa; day.cashExpense += entry.cashExpensePaisa; day.mobileExpense += entry.mobileExpensePaisa; days.set(entry.recordDate, day); }
+    for (const file of store.files) if (!file.archivedAt && file.recordDate.startsWith(month)) { const day = days.get(file.recordDate) || { date: file.recordDate, expenses: 0, sales: 0, mobile: 0, cashExpense: 0, mobileExpense: 0, fileCount: 0 }; day.fileCount += 1; days.set(file.recordDate, day); }
     return [...days.values()].sort((a, b) => a.date.localeCompare(b.date));
   });
 }

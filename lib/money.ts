@@ -9,9 +9,11 @@ export function parsePaisa(input: unknown): number {
 }
 
 export function formatNpr(paisa: number, withLabel = false) {
-  const rupees = Math.floor((Number(paisa) || 0) / 100);
-  const suffix = paisa % 100 ? `.${String(paisa % 100).padStart(2, '0')}` : '';
-  const output = `${rupees.toLocaleString('en-IN')}${suffix}`;
+  const value = Number(paisa) || 0;
+  const absolute = Math.abs(value);
+  const rupees = Math.floor(absolute / 100);
+  const suffix = absolute % 100 ? `.${String(absolute % 100).padStart(2, '0')}` : '';
+  const output = `${value < 0 ? '-' : ''}${rupees.toLocaleString('en-IN')}${suffix}`;
   return withLabel ? `NPR ${output}` : output;
 }
 
