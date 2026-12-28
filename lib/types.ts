@@ -6,6 +6,8 @@ export type RegisterEntry = {
   amountPaisa: number;
   salePaisa: number;
   mobilePaisa: number;
+  cashExpensePaisa: number;
+  mobileExpensePaisa: number;
   remarks: string;
   createdAt: string;
 };

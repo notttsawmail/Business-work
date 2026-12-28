@@ -13,6 +13,12 @@ The app can be deployed to Vercel without Supabase or login. On Vercel, entries 
 3. Run `corepack enable` (once, if needed), then `pnpm install` and `pnpm dev`.
 4. Open `http://localhost:3000`.
 
+## Sales and expenses
+
+Enter the total sale and the portion received through mobile banking. Cash received is calculated as total sale minus mobile receipts. Enter expenses in the cash and/or mobile expense columns; these payments reduce their corresponding balances. The register carries balances across days within a Nepali month and starts each new month at zero.
+
+Older expense amounts remain unchanged. If an older amount has no payment split, it does not reduce either balance until you allocate it to cash or mobile. You can allocate part of it at a time; only the allocated amounts are deducted.
+
 ## Files and backups
 
 Uploaded JPG, PNG and PDF files are stored in `data/uploads`; the register and archive information is stored in `data/register.json`.
