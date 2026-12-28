@@ -61,6 +61,8 @@ export function filesForDate(date: string) { return access((store) => store.file
 export function mobileToDate(date: string) { const month = date.slice(0, 7); return access((store) => store.entries.filter((entry) => !entry.archivedAt && entry.recordDate.slice(0, 7) === month && entry.recordDate <= date).reduce((sum, entry) => sum + entry.mobilePaisa, 0)); }
 export function entriesForMonth(month: string) { return access((store) => store.entries.filter((entry) => !entry.archivedAt && entry.recordDate.startsWith(month)).sort((a, b) => a.recordDate.localeCompare(b.recordDate) || a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id))); }
 export function filesForMonth(month: string) { return access((store) => store.files.filter((file) => !file.archivedAt && file.recordDate.startsWith(month)).sort((a, b) => a.recordDate.localeCompare(b.recordDate) || a.createdAt.localeCompare(b.createdAt))); }
+export function entriesForRange(from: string, to: string) { return access((store) => store.entries.filter((entry) => !entry.archivedAt && entry.recordDate >= from && entry.recordDate <= to).sort((a, b) => a.recordDate.localeCompare(b.recordDate) || a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id))); }
+export function filesForRange(from: string, to: string) { return access((store) => store.files.filter((file) => !file.archivedAt && file.recordDate >= from && file.recordDate <= to).sort((a, b) => a.recordDate.localeCompare(b.recordDate) || a.createdAt.localeCompare(b.createdAt))); }
 
 export function calendarForMonth(month: string) {
   return access((store) => {
