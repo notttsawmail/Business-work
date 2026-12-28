@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { NextResponse } from 'next/server';
-import { addFile, archiveFile, ensureSchema } from '@/lib/db';
+import { addFile, archiveFile, ensureSchema, uploadDir } from '@/lib/db';
 import { error, userOr401, validDate } from '@/lib/api';
 
 export const runtime = 'nodejs';
@@ -18,7 +18,7 @@ export async function POST(request: Request) {
   const limit = Number(process.env.MAX_UPLOAD_BYTES || 10 * 1024 * 1024);
   for (const file of uploads) if (!allowed.has(file.type) || file.size > limit || !file.size) return error('Files must be JPG, PNG, or PDF and at most 10 MB each.');
   await ensureSchema();
-  const root = path.resolve(/* turbopackIgnore: true */ process.env.UPLOAD_DIR || 'data/uploads'); await mkdir(root, { recursive: true });
+  const root = uploadDir; await mkdir(root, { recursive: true });
   const results = [];
   for (const file of uploads) {
     const id = randomUUID(); const storedName = `${id}${path.extname(safeName(file.name)).toLowerCase()}`;

@@ -6,8 +6,12 @@ export type RegisterEntry = { id: string; recordDate: string; description: strin
 export type RegisterFile = { id: string; recordDate: string; originalName: string; storedName: string; mimeType: string; sizeBytes: number; uploadedBy: string; createdAt: string; archivedAt?: string; archivedBy?: string };
 type Store = { users: LocalUser[]; entries: RegisterEntry[]; files: RegisterFile[] };
 
-const dataDir = path.resolve(/* turbopackIgnore: true */ process.env.DATA_DIR || 'data');
+// Vercel Functions can only write to /tmp. This keeps the app usable as a
+// no-database demo there; its contents are intentionally temporary.
+const defaultDataDir = process.env.VERCEL ? '/tmp/daily-business-register' : 'data';
+const dataDir = path.resolve(/* turbopackIgnore: true */ process.env.DATA_DIR || defaultDataDir);
 const storePath = path.join(dataDir, 'register.json');
+export const uploadDir = path.resolve(/* turbopackIgnore: true */ process.env.UPLOAD_DIR || path.join(defaultDataDir, 'uploads'));
 const emptyStore = (): Store => ({ users: [], entries: [], files: [] });
 let pending = Promise.resolve();
 
