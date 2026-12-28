@@ -11,6 +11,8 @@
     "backup": "node --env-file=.env.local --import tsx scripts/backup.ts"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.0",
+    "@supabase/supabase-js": "^2.108.0",
     "bcryptjs": "^2.4.3",
     "exceljs": "^4.4.0",
     "jsonwebtoken": "^9.0.2",
