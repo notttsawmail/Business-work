@@ -44,10 +44,6 @@ export function FileUploader({ date, onUploaded }: { date: string; onUploaded: (
           Choose files
           <input className="visually-hidden" type="file" multiple accept="image/jpeg,image/png,application/pdf" disabled={uploading} onChange={upload} />
         </label>
-        <label className={`btn attachment-button${uploading ? ' attachment-button-disabled' : ''}`}>
-          Take a photo
-          <input className="visually-hidden" type="file" accept="image/jpeg,image/png" capture="environment" disabled={uploading} onChange={upload} />
-        </label>
         <span className={`attachment-status${failed ? ' error' : ''}`} role="status" aria-live="polite">{message}</span>
       </div>
     </div>
