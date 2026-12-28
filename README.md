@@ -2,6 +2,10 @@
 
 This is a local Next.js register. It stores its data in `data/register.json` and does not need any external service. Login is temporarily disabled for local use.
 
+## Vercel demo deployment
+
+The app can be deployed to Vercel without Supabase or login. On Vercel, entries and uploads are stored in temporary function storage, so they can disappear whenever Vercel starts a new function instance. Use this only as a UI/demo deployment, not as the permanent business register.
+
 ## Start it
 
 1. Install Node.js 20+.
